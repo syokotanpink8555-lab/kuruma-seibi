@@ -1015,7 +1015,7 @@ def build_keikoku_pages():
   <h2>どうすればいい？</h2>
   <ul>{acts}</ul>
   {tip}
-  {dnote}
+  {dnote}{chr(10) + '  ' + L['extra_html'] if L.get('extra_html') else ''}
 </article>
 {more}
 <section class="box">
