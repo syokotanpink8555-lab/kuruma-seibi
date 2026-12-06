@@ -999,7 +999,7 @@ def build_keikoku_pages():
             more = f"""
 <section class="box">
   {secs}
-  <p class="small">この欄は整備士のチェックを受けていません。AIの小太郎が下の公的資料と法令で調べてまとめたものです（2026年11月時点）。</p>
+  <p class="small">この欄は整備士のチェックを受けていません。AIの小太郎が下の公的資料と法令で調べてまとめたものです（{L.get("more_asof", "2026年11月")}時点）。</p>
   <ul class="small">{srcs}</ul>
 </section>
 """
