@@ -999,7 +999,7 @@ def build_keikoku_pages():
             more = f"""
 <section class="box">
   {secs}
-  <p class="small">この欄は整備士のチェックを受けていません。AIの小太郎が下の公的資料と法令で調べてまとめたものです（{L.get("more_asof", "2026年11月")}時点）。</p>
+  <p class="small">この欄は整備士のチェックを受けていません。AIの小太郎が下の{L.get("more_srcname", "公的資料と法令")}で調べてまとめたものです（{L.get("more_asof", "2026年11月")}時点）。</p>
   <ul class="small">{srcs}</ul>
 </section>
 """
@@ -1046,8 +1046,10 @@ def build_keikoku_pages():
             desc += L['meaning']
             if L['tip'] and len(desc + L['tip']) <= 120:
                 desc += L['tip']
+        # 検索語（「とは」「ランプ」など）に合わせたいページだけ、題名と説明を個別に
+        desc = L.get("seo_desc", desc)
         write(f"keikoku/{L['id']}/index.html",
-              page(f"{L['name']}が点いたら｜{c1}・{lv}｜意味と対処", desc, body, depth=2,
+              page(L.get("seo_title", f"{L['name']}が点いたら｜{c1}・{lv}｜意味と対処"), desc, body, depth=2,
                    check_txt=DIESEL_TXT if diesel else None,
                    crumbs=[("警告灯の意味一覧", "keikoku/"), (f"{L['name']}が点いたら", f"keikoku/{L['id']}/")]))
 
