@@ -181,6 +181,7 @@ def build_keikoku():
         lv, lvdesc = LEVEL[L["level"]]
         acts = "".join(f"<li>{e(a)}</li>" for a in L["action"])
         tip = f'<p class="tip">💡 {e(L["tip"])}</p>' if L["tip"] else ""
+        anote = f'<p class="small">※ {e(L["action_note"])}</p>' if L.get("action_note") else ""
         items.append(f"""
 <article class="light c-{L['color']}" id="{L['id']}" data-color="{L['color']}" data-kw="{e(L['name'] + ' ' + L['keywords'] + ' ' + L['look'])}">
   <div class="light-head">
@@ -193,6 +194,7 @@ def build_keikoku():
   <h3>どうすればいい？</h3>
   <ul>{acts}</ul>
   {tip}
+  {anote}
 </article>""")
 
     toc = "".join(f'<li><a href="#{L["id"]}"><span class="dot dot-{L["color"]}"></span>{e(L["name"])}</a></li>' for L in LIGHTS)
@@ -219,6 +221,7 @@ def build_keikoku():
   <p>道路の上は歩き回らないでください。車の後ろに器材や発炎筒を置きに行くときは、後ろから来る車と足元に注意し、ガードレールなどの外側の安全な場所を通って、無理のない範囲で置きます。</p>
   <p>そのあと、同乗者も全員、車より後ろの、ガードレールの外側など安全な場所へ避難してください。車内は安全ではありません。取扱説明書を読むのも、ロードサービスを待つのも、車内ではしないでください。通報は避難してから、110番・非常電話・道路緊急ダイヤル（#9910）で。ロードサービスを呼ぶ場合も、通報してください。</p>
   <p>整備士のオーナーさんのおすすめは、三角表示板か<b>「パープルセーバー」</b>（紫色に光る停止表示灯）を車に積んでおくことです。特にパープルセーバーは、車から降りずに後続車へ停車を知らせられる、とのことです。屋根に磁石で付けるタイプなら、窓から手を伸ばして置けます。ただし、路肩に止めた右ハンドル車の運転席の窓は、車線側です。後ろから車が来ていないか確かめ、身を乗り出さないでください。手が届かないときは無理をしないでください。製品を選ぶときは停止表示灯の基準に合うものかを、置き方は説明書を確かめてください。置いたあとも、車内に残らないでください。</p>
+  <p class="small">この欄のうち、三角表示板かパープルセーバーを積んでおくすすめと、パープルセーバーなら車から降りずに知らせられる話は、整備士のオーナーさんに聞いたもの（2026年12月）です。そのほか（道路交通法の義務、器材の置きに行き方、避難と通報、屋根に置くときの注意）は、AIの小太郎が道路交通法とNEXCO中日本・国土交通省の資料で調べてまとめたもので、まだ整備士のチェックを受けていません（チェック前）。</p>
   <ul class="small"><li><a href="https://www.c-nexco.co.jp/safety/justincase/accident/" rel="noopener">NEXCO中日本「事故・故障が発生！」</a></li><li><a href="https://www.mlit.go.jp/jidosha/carinf/rcl/carsafety_sub/carsafety038.html" rel="noopener">国土交通省（発炎筒の注意）</a></li></ul>
 </section>
 
@@ -987,6 +990,7 @@ def build_keikoku_pages():
         lv, lvdesc = LEVEL[L["level"]]
         acts = "".join(f"<li>{e(a)}</li>" for a in L["action"])
         tip = f'<p class="tip">💡 {e(L["tip"])}</p>' if L["tip"] else ""
+        anote = f'<p class="small">※ {e(L["action_note"])}</p>' if L.get("action_note") else ""
         diesel = L["id"] in DIESEL_IDS
         dnote = ('<p class="small">※ ディーゼル車は、このサイトをチェックしている整備士の専門外です。'
                  'とくに参考程度にして、取扱説明書を優先してください。</p>') if diesel else ""
@@ -1024,6 +1028,7 @@ def build_keikoku_pages():
   <h2>どうすればいい？</h2>
   <ul>{acts}</ul>
   {tip}
+  {anote}
   {dnote}{chr(10) + '  ' + L['extra_html'] if L.get('extra_html') else ''}
 </article>
 {more}
@@ -1043,6 +1048,7 @@ def build_keikoku_pages():
   <p>道路の上は歩き回らないでください。車の後ろに器材や発炎筒を置きに行くときは、後ろから来る車と足元に注意し、ガードレールなどの外側の安全な場所を通って、無理のない範囲で置きます。</p>
   <p>そのあと、同乗者も全員、車より後ろの、ガードレールの外側など安全な場所へ避難してください。車内は安全ではありません。取扱説明書を読むのも、ロードサービスを待つのも、車内ではしないでください。通報は避難してから、110番・非常電話・道路緊急ダイヤル（#9910）で。ロードサービスを呼ぶ場合も、通報してください。</p>
   <p>整備士のオーナーさんのおすすめは、三角表示板か<b>「パープルセーバー」</b>（紫色に光る停止表示灯）を車に積んでおくことです。特にパープルセーバーは、車から降りずに後続車へ停車を知らせられる、とのことです。屋根に磁石で付けるタイプなら、窓から手を伸ばして置けます。ただし、路肩に止めた右ハンドル車の運転席の窓は、車線側です。後ろから車が来ていないか確かめ、身を乗り出さないでください。手が届かないときは無理をしないでください。製品を選ぶときは停止表示灯の基準に合うものかを、置き方は説明書を確かめてください。置いたあとも、車内に残らないでください。</p>
+  <p class="small">この欄のうち、三角表示板かパープルセーバーを積んでおくすすめと、パープルセーバーなら車から降りずに知らせられる話は、整備士のオーナーさんに聞いたもの（2026年12月）です。そのほか（道路交通法の義務、器材の置きに行き方、避難と通報、屋根に置くときの注意）は、AIの小太郎が道路交通法とNEXCO中日本・国土交通省の資料で調べてまとめたもので、まだ整備士のチェックを受けていません（チェック前）。</p>
   <ul class="small"><li><a href="https://www.c-nexco.co.jp/safety/justincase/accident/" rel="noopener">NEXCO中日本「事故・故障が発生！」</a></li><li><a href="https://www.mlit.go.jp/jidosha/carinf/rcl/carsafety_sub/carsafety038.html" rel="noopener">国土交通省（発炎筒の注意）</a></li></ul>
 </section>
 {parts}
