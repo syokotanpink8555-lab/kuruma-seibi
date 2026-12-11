@@ -1126,9 +1126,11 @@ def build_koukan_pages():
 {ad}
 <p class="small">交換時期は車種・年式・使い方で変わります。自分の車の指定は、取扱説明書とメンテナンスノートで確認してください。</p>
 """
-        desc = f"{it['name']}の交換時期を、現役の一級整備士の基準で「今すぐ・近いうちに・様子見」に。整備士の本音：{it['honne']}"
+        desc = f"{it['name']}の交換時期を、現役の一級整備士の基準で「今すぐ・近いうちに・様子見」に。整備士の本音：{it['honne']}"[:120]
+        # 検索語に合わせたいページだけ、題名と説明を個別に（警告灯のページと同じ）
+        desc = it.get("seo_desc", desc)
         write(f"koukan/{it['id']}/index.html",
-              page(f"{it['name']}の交換時期｜整備士の基準", desc[:120], body, depth=2,
+              page(it.get("seo_title", f"{it['name']}の交換時期｜整備士の基準"), desc, body, depth=2,
                    crumbs=[("消耗品の交換時期、整備士の本音", "koukan/"), (f"{it['name']}の交換時期", f"koukan/{it['id']}/")]))
 
 
