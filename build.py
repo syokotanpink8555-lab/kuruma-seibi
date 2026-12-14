@@ -24,6 +24,7 @@ PAGE_DATES = {}  # rel → 最終更新日（サイトマップの lastmod に�
 # 整備士チェックが終わったら True にする（それまでは「チェック済み」と書かない）
 REVIEWED = True
 AD_CARNEXT = '<a href="https://px.a8.net/svt/ejp?a8mat=4BGK84+AMTRIY+32YG+HYFLU" rel="nofollow sponsored noopener">カーネクスト</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGK84+AMTRIY+32YG+HYFLU" alt="">'
+AD_RAKUTEN = '<a href="https://px.a8.net/svt/ejp?a8mat=4BGS18+FUYQOQ+52GW+HVFKY" rel="nofollow sponsored noopener">楽天Car車検</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGS18+FUYQOQ+52GW+HVFKY" alt="">'
 AD_AUTOWAY = '<a href="https://px.a8.net/svt/ejp?a8mat=4BGK84+AINQAI+130Q+63WO2" rel="nofollow sponsored noopener">株式会社オートウェイ</a><img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGK84+AINQAI+130Q+63WO2" alt="">'
 AD_TIRE = '''
 <section class="box ad">
@@ -753,6 +754,14 @@ def build_shaken():
 
 <section class="box ad">
   <p class="ad-label">広告</p>
+  <h2>車検を受けるお店を探すなら</h2>
+  <p><b>行きつけのお店がない人向けです。いつものお店があるなら、まずそちらに相談してください。</b></p>
+  <p>__AD_RAKUTEN__：車検を受けるお店を、地域や料金から探してネットで予約できるサービスです（広告主の案内では、楽天ポイントがたまります）。</p>
+  <p class="small">このリンクから予約して車検を受けると、このサイトに紹介料が入ります。この枠は広告で、整備士がすすめているものではありません。表示される料金に、交換部品の代金や工賃が入っているかは、お店ごとに確かめてください。新車保証が残っている車は、上の「新車保証が残っているうちは、買ったお店で」も読んでから決めてください。</p>
+</section>
+
+<section class="box ad">
+  <p class="ad-label">広告</p>
   <h2>車検を受けるか、手放すかで迷ったら</h2>
   <p>年数がたつと、重量税が上がる車が多くあります（13年・18年経過。ハイブリッド車などは例外あり。上の表）。車検を受けて乗り続ける費用と比べるために、手放した場合の買取額を聞いてみるのもひとつの方法です。</p>
   <p>__AD_CARNEXT__：電話とWEBで査定を申し込める、車の買取サービスです（広告主の案内では、お店への持ち込みや出張査定は不要）。</p>
@@ -843,6 +852,7 @@ def build_shaken():
     for k, v in rep.items():
         body = body.replace(k, v)
     body = body.replace("__AD_CARNEXT__", AD_CARNEXT)
+    body = body.replace("__AD_RAKUTEN__", AD_RAKUTEN)
     write("shaken/index.html", page("車検費用の目安計算（13年・18年経過の重量税も）", "自家用の普通車・軽自動車の車検費用の目安を計算。13年・18年経過で上がる重量税も、初度登録の年月から自動で判定。重量税・自賠責保険・印紙代は2026年11月時点の公式の金額、お店の費用は現役の整備士に聞いた目安。見積もりを見るときのポイントも。", body))
 
 
