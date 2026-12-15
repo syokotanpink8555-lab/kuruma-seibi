@@ -190,7 +190,7 @@ def build_keikoku():
     <h2><a href="{L['id']}/">{e(L['name'])}</a></h2>
     <span class="badge b-{L['level']}">{lv}</span>
   </div>
-  <p class="look">見た目：{e(L['look'])}（色：{COLOR[L['color']]}）</p>
+  <p class="look">見た目：{e(L['look'])}（色：{L.get('color_label') or COLOR[L['color']]}）</p>
   <p class="meaning">{e(L['meaning'])}</p>
   <h3>どうすればいい？</h3>
   <ul>{acts}</ul>
@@ -1041,7 +1041,8 @@ def build_keikoku_pages():
         diesel = L["id"] in DIESEL_IDS
         dnote = ('<p class="small">※ ディーゼル車は、このサイトをチェックしている整備士の専門外です。'
                  'とくに参考程度にして、取扱説明書を優先してください。</p>') if diesel else ""
-        rel = [x for x in LIGHTS if x["color"] == L["color"] and x["id"] != L["id"]]
+        relcolors = ("red", "yellow") if L.get("color_label") else (L["color"],)
+        rel = [x for x in LIGHTS if x["color"] in relcolors and x["id"] != L["id"]]
         rel = "".join(f'<li><a href="../{x["id"]}/"><span class="dot dot-{x["color"]}"></span>{e(x["name"])}</a></li>' for x in rel)
         parts = [x for k in KEIKOKU_KOUKAN.get(L["id"], []) for x in ITEMS if x["id"] == k]
         parts = "".join(f'<li><a href="../../koukan/{x["id"]}/">{e(x["name"])}の交換時期</a></li>' for x in parts)
@@ -1051,9 +1052,13 @@ def build_keikoku_pages():
   <ul class="rel">{parts}</ul>
 </section>
 """ if parts else ""
+        # 車種で色が違うランプは、1つの色に決めつけない書き方にする
+        clrp = (f"<p>このランプの色は、<b>赤・黄色・オレンジなど、車種で違います</b>。点いた色は緊急度の目安になりますが、黄色・オレンジでも、すぐに対処が必要なことがあります。画面のメッセージで確かめてください。</p>"
+                if L.get("color_label") else
+                f"<p>このランプは<b>{COLOR[L['color']]}</b>（{lv}：{lvdesc}）です。</p>")
         more = ""
         if L.get("more"):
-            secs = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in L["more"])
+            secs = "".join(f"<h2>{e(h)}</h2>" + "".join(p if p.startswith("<table") else f"<p>{p}</p>" for p in ps) for h, ps in L["more"])
             srcs = "".join(f'<li><a href="{u}" rel="noopener">{e(n)}</a></li>' for n, u in L.get("src", []))
             more = f"""
 <section class="box">
@@ -1070,7 +1075,7 @@ def build_keikoku_pages():
     <h1>{e(L['name'])}が点いたら</h1>
     <span class="badge b-{L['level']}">{lv}</span>
   </div>
-  <p class="look">見た目：{e(L['look'])}（色：{COLOR[L['color']]}）</p>
+  <p class="look">見た目：{e(L['look'])}（色：{L.get('color_label') or COLOR[L['color']]}）</p>
   <p class="meaning">{e(L['meaning'])}</p>
   <h2>どうすればいい？</h2>
   <ul>{acts}</ul>
@@ -1081,7 +1086,7 @@ def build_keikoku_pages():
 {more}
 <section class="box">
   <h2>色でわかる緊急度</h2>
-  <p>このランプは<b>{COLOR[L['color']]}</b>（{lv}：{lvdesc}）です。</p>
+  {clrp}
   <ul>
     <li><b>赤</b>：すぐに安全な場所に停めて確認・相談</li>
     <li><b>黄・オレンジ</b>：すぐ止まらなくてよいことが多いが、早めに点検</li>
@@ -1115,7 +1120,7 @@ def build_keikoku_pages():
 </section>
 {parts}
 <section class="box">
-  <h2>同じ色のほかの警告灯</h2>
+  <h2>{"ほかの警告灯" if L.get("color_label") else "同じ色のほかの警告灯"}</h2>
   <ul class="rel">{rel}</ul>
   <p><a href="../">→ 警告灯の意味一覧（{len(LIGHTS)}種類・検索つき）</a></p>
 </section>
