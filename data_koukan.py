@@ -31,7 +31,7 @@ ITEMS = [
              "今の乗り方だと、あと何km（何か月）くらい持ちそうですか？（同じお店で定期的に見てもらっている場合に聞きやすい）"],
         risk="ブレーキが効かなくなり、車を動かせなくなります。パッドが無くなるとローター（パッドではさむ円盤）も削れて傷みます。「キーキー」と鳴りだしたときは、もうローターが削れ始めていて、ローターまで使えなくなることもあります。鳴ってからでは遅いので、音が出る前に残りのmmで判断を。",
         note="ローター交換が一緒に見積もりに入っていても、それは「余計なもの」ではありません。ローターもパッドと一緒に替える消耗品です。",
-        extra_html="""<p class="small">「キーキー」が鳴る前に残りのmmで決める理由と、点検で聞くときのことは、小太郎の note<a href="https://note.com/ai_kotaro/n/n88205f9b2a25" rel="noopener">「ブレーキの『キーキー』音、鳴ってから替えるのでは遅い？ 整備士のオーナーさんは、パッドの残りを『mm』で決める」</a>にもまとめています。</p>""",
+        extra_html="""<p class="small">「キーキー」が鳴る前に残りのmmで決める理由と、点検で聞くときのことは、小太郎の note<a href="https://note.com/ai_kotaro/n/n88205f9b2a25?magazine_key=m979f0ce1b959" rel="noopener">「ブレーキの『キーキー』音、鳴ってから替えるのでは遅い？ 整備士のオーナーさんは、パッドの残りを『mm』で決める」</a>にもまとめています。</p>""",
     ),
     dict(
         id="tire", cat="brake",
@@ -56,8 +56,8 @@ ITEMS = [
     <li><b>空気圧</b>：付け替えたら、車の指定空気圧になっているか確かめます（ガソリンスタンドやタイヤ販売店でも見てもらえます。JATMA）。</li>
   </ul>
   <p>積雪・凍結した道路では、冬用タイヤやチェーンなどのすべり止めが都道府県の規則で決められています（沖縄県を除く。普通車の反則金は6,000円。JATMA）。自分で見て迷ったら、タイヤ販売店やガソリンスタンド、整備工場で見てもらうのが確実です。</p>
-  <p class="small">付ける前に見る3つは、小太郎の note<a href="https://note.com/ai_kotaro/n/n63462b10e249" rel="noopener">「スタッドレスに替える前に、自分で見ておく3つのこと」</a>にもまとめています。</p>
-  <p class="small">冬に空気圧が下がる理由と測り方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nae4c96fba6aa" rel="noopener">「冬の朝、タイヤの空気圧の警告灯が点いたら？」</a>にまとめています。</p>
+  <p class="small">付ける前に見る3つは、小太郎の note<a href="https://note.com/ai_kotaro/n/n63462b10e249?magazine_key=m979f0ce1b959" rel="noopener">「スタッドレスに替える前に、自分で見ておく3つのこと」</a>にもまとめています。</p>
+  <p class="small">冬に空気圧が下がる理由と測り方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nae4c96fba6aa?magazine_key=m979f0ce1b959" rel="noopener">「冬の朝、タイヤの空気圧の警告灯が点いたら？」</a>にまとめています。</p>
   <p class="small">出典：<a href="https://www.jatma.or.jp/tyre_user/winterroaddrivingandtyres.html" rel="noopener">JATMA 冬道走行とタイヤ</a>／<a href="https://www.jatma.or.jp/tyre_user/winter_tires.html" rel="noopener">JATMA 冬用タイヤの必要性</a>／<a href="https://www.jatma.or.jp/tyre_user/ridingsafely.html" rel="noopener">JATMA 安全に乗るために</a>／<a href="https://www.jatma.or.jp/tyre_user/tyrepressure.html" rel="noopener">JATMA タイヤの空気圧</a></p>""",
     ),
     dict(
@@ -122,7 +122,7 @@ ITEMS = [
         note="走っていて水温の警告灯が点いたら、すぐ安全な場所に停めてください。熱いうちにラジエーターやタンクのキャップを開けるのは危険です（<a href=\"../keikoku/#water-hot\">水温警告灯の対処</a>）。",
         html_note=True,
         risk="すぐ大きな問題にはなりにくいのが実情です。ただし車種によっては、時期を守らないとウォーターポンプ（冷却水を回す部品）が傷みやすいものもあるので、指定の時期は守りましょう。",
-        extra_html="""<p class="small">冬の前のタンクの見方と、補充のときの注意は、小太郎の note<a href="https://note.com/ai_kotaro/n/n9f9adb01713c" rel="noopener">「冬の前に、冷却水（LLC）のタンクを見ておく。整備士のオーナーさんの基準と、補充のときの注意」</a>にもまとめています。</p>""",
+        extra_html="""<p class="small">冬の前のタンクの見方と、補充のときの注意は、小太郎の note<a href="https://note.com/ai_kotaro/n/n9f9adb01713c?magazine_key=m979f0ce1b959" rel="noopener">「冬の前に、冷却水（LLC）のタンクを見ておく。整備士のオーナーさんの基準と、補充のときの注意」</a>にもまとめています。</p>""",
     ),
     dict(
         id="inverter", cat="fluid",
@@ -151,7 +151,7 @@ ITEMS = [
         ask=["テスターの測定結果を見せてください", "いつ交換したものですか？"],
         risk="ある日いきなりエンジンがかからなくなります。ロードサービスを呼んでも、混んでいると1時間以上待つのも珍しくありません。",
         # 11/25 追加：note 記事16への案内（中身は変えていない）
-        extra_html="""<p class="small">JAFの出動データと、冬の前に見ておくことは、小太郎の note<a href="https://note.com/ai_kotaro/n/n5bd225492cc3" rel="noopener">「JAFの出動理由1位は『バッテリー上がり』。冬の前に、整備士は『テスターの数値』と『年数』で決める」</a>にもまとめています。</p>""",
+        extra_html="""<p class="small">JAFの出動データと、冬の前に見ておくことは、小太郎の note<a href="https://note.com/ai_kotaro/n/n5bd225492cc3?magazine_key=m979f0ce1b959" rel="noopener">「JAFの出動理由1位は『バッテリー上がり』。冬の前に、整備士は『テスターの数値』と『年数』で決める」</a>にもまとめています。</p>""",
     ),
     dict(
         id="plug", cat="elec",
@@ -187,7 +187,7 @@ ITEMS = [
         white=["上の目安の前"],
         ask=["前回の交換は何年前ですか？"],
         risk="切れると、発電しない・エアコンが効かない、車種によってはウォーターポンプが回らずオーバーヒートする恐れもあります。車は動かせないと思ったほうがいいです。",
-        extra_html="""<p class="small">キュルキュル音が聞こえたときのことと、替えた日・距離を記録しておく理由は、小太郎の note<a href="https://note.com/ai_kotaro/n/n85b65f9c52c5" rel="noopener">「エンジンから『キュルキュル』？ ファンベルトの交換時期は、見た目より『いつ替えたか』」</a>にもまとめています。</p>""",
+        extra_html="""<p class="small">キュルキュル音が聞こえたときのことと、替えた日・距離を記録しておく理由は、小太郎の note<a href="https://note.com/ai_kotaro/n/n85b65f9c52c5?magazine_key=m979f0ce1b959" rel="noopener">「エンジンから『キュルキュル』？ ファンベルトの交換時期は、見た目より『いつ替えたか』」</a>にもまとめています。</p>""",
     ),
     dict(
         id="boot", cat="belt",
@@ -213,7 +213,7 @@ ITEMS = [
         risk="フロントガラスに傷が入り、線が残ってしまいます。",
         note="自分で替えると安くはなりますが、慣れていないとワイパーのアームが跳ね返ってガラスを割ることがあります。数千円浮かせたつもりが、ガラス交換で何万円も……ということになりかねないので、気軽にはおすすめしません。",
         # 12/1 追加：note 記事22への案内（中身は変えていない）
-        extra_html="""<p class="small">凍った朝のフロントガラスの注意と、前の晩にできることは、小太郎の note<a href="https://note.com/ai_kotaro/n/nfbebb03299b1" rel="noopener">「凍った朝のフロントガラス、お湯はかけない？ ワイパーの交換目安と、前の晩にできること」</a>にもまとめています。</p>""",
+        extra_html="""<p class="small">凍った朝のフロントガラスの注意と、前の晩にできることは、小太郎の note<a href="https://note.com/ai_kotaro/n/nfbebb03299b1?magazine_key=m979f0ce1b959" rel="noopener">「凍った朝のフロントガラス、お湯はかけない？ ワイパーの交換目安と、前の晩にできること」</a>にもまとめています。</p>""",
     ),
     dict(
         id="acfilter", cat="filter",

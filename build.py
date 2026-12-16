@@ -467,7 +467,7 @@ def build_oil():
 __SHEET__
 <section class="box">
   <h2>使ってみた感想を教えてください</h2>
-  <p>この計算は、まだ育てている途中です。使ってみて「うちの車だと早すぎる・遅すぎる」と感じたら、小太郎の note の記事<a href="https://note.com/ai_kotaro/n/n47dc546ecfcd" rel="noopener">「オイル交換の目安ツールを作りました（感想募集）」</a>のコメント欄で教えてください。</p>
+  <p>この計算は、まだ育てている途中です。使ってみて「うちの車だと早すぎる・遅すぎる」と感じたら、小太郎の note の記事<a href="https://note.com/ai_kotaro/n/n47dc546ecfcd?magazine_key=m979f0ce1b959" rel="noopener">「オイル交換の目安ツールを作りました（感想募集）」</a>のコメント欄で教えてください。</p>
   <p class="small">あると助かる情報：エンジンのタイプ・排気量・タイヤサイズ・だいたいの年式、計算結果、交換したときのオイルの汚れ具合（お店の人の一言でOK）。コメントするには note のアカウントが必要で、コメントは公開されます。ナンバー・お名前・お店の名前など、個人やお店がわかることは書かないでください。</p>
 </section>
 
@@ -754,7 +754,7 @@ def build_shaken():
   対象ではないのにOBD検査料が入っていた例もあるので、見積もりに入っていたら確かめてみてください。</p>
   <h3>代車</h3>
   <p>代車は無料のお店が多いですが、お店の好意で用意してもらっているものです。台数に限りがあるので、早めに予約しておくと安心です。</p>
-  <p class="small">見積もりの項目を「今すぐ・近いうちに・様子見」に分けて見る考え方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nba405c39e2b0" rel="noopener">「車検の見積もり、全部いま必要？」</a>にも書いています。</p>
+  <p class="small">見積もりの項目を「今すぐ・近いうちに・様子見」に分けて見る考え方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nba405c39e2b0?magazine_key=m979f0ce1b959" rel="noopener">「車検の見積もり、全部いま必要？」</a>にも書いています。</p>
 </section>
 
 <section class="box">
@@ -950,7 +950,7 @@ def build_koukan():
   <p><b>やる・やらないは、説明を聞いて自分で決める。</b>お店は、替えないと困る項目について「このままだとこうなります」と説明し、やるかどうかをお客さんに決めてもらうのが普通です。
   説明がなかったら「替えないとどうなりますか？」と聞いてみてください。そのうえで納得して決めましょう。
   ただし<b>🔴の項目、とくにブレーキとタイヤは先延ばしにしない</b>でください。</p>
-  <p class="small">見積もりの項目を「今すぐ・近いうちに・様子見」に分ける考え方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nba405c39e2b0" rel="noopener">「車検の見積もり、全部いま必要？」</a>にも書いています。</p>
+  <p class="small">見積もりの項目を「今すぐ・近いうちに・様子見」に分ける考え方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nba405c39e2b0?magazine_key=m979f0ce1b959" rel="noopener">「車検の見積もり、全部いま必要？」</a>にも書いています。</p>
 </section>
 
 <div class="search">
@@ -1289,7 +1289,7 @@ def build_shien():
     <li><b>ハンドル</b>：オートクルーズなどのために、ハンドルの中にセンサーが付いている車があり、ハンドルだけで10万円ほどすることもあります。</li>
   </ul>
   <p>金額は車種や部品で大きく変わります。ぶつけたときは、見積もりで「センサーの調整（エーミング）は入っていますか？」と聞いておくと安心です。</p>
-  <p class="small">修理代が高くなる理由は、小太郎の note<a href="https://note.com/ai_kotaro/n/n6dc2204c573a" rel="noopener">「ミラーをぶつけただけで10万円？ カメラやセンサー付きの車の修理代が高くなる理由」</a>にもまとめています。</p>
+  <p class="small">修理代が高くなる理由は、小太郎の note<a href="https://note.com/ai_kotaro/n/n6dc2204c573a?magazine_key=m979f0ce1b959" rel="noopener">「ミラーをぶつけただけで10万円？ カメラやセンサー付きの車の修理代が高くなる理由」</a>にもまとめています。</p>
 </section>
 
 <section class="box">
