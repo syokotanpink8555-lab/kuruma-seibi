@@ -56,6 +56,7 @@ h3{font-size:16px;margin:16px 0 4px}
 .light-head h2{margin:0;font-size:18px;flex:1;min-width:10em}
 .badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
 .b-stop{background:var(--red);color:#fff} .b-soon{background:var(--yel);color:#1d2329} .b-info{background:var(--line);color:var(--ink)}
+.checked{font-size:13px;color:var(--ink);margin:4px 0 2px} .checked span{color:var(--grn);font-weight:700}
 .look{font-size:13px;color:var(--sub);margin:6px 0}
 .meaning{font-weight:600;margin:6px 0}
 .light ul{padding-left:1.2em;margin:4px 0}

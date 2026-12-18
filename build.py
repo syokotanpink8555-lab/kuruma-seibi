@@ -1030,6 +1030,8 @@ KEIKOKU_KOUKAN = {
 }
 DIESEL_IDS = {"glow", "dpf"}
 DIESEL_TXT = "現役の整備士がチェックしています。ただし、ディーゼル車の内容は、その整備士の専門外です"
+# 見出しの下の「チェック済み」：意味・対処・ひとことを整備士に見てもらった時期（ディーゼルは専門外なので出さない）
+CHECKED_WHEN = {"charge": "2026年11月。対処は2026年12月16日に確認", "engine": "2026年11月。対処は2026年12月16日に確認"}
 
 
 def build_keikoku_pages():
@@ -1039,6 +1041,8 @@ def build_keikoku_pages():
         tip = f'<p class="tip">💡 {e(L["tip"])}</p>' if L["tip"] else ""
         anote = f'<p class="small">※ {e(L["action_note"])}</p>' if L.get("action_note") else ""
         diesel = L["id"] in DIESEL_IDS
+        checked = "" if diesel else ('\n  <p class="checked"><span>✔</span> この警告灯の意味と対処は、一級自動車整備士・自動車検査員の資格をもつ現役の整備士がチェックしています'
+                                     f'（{CHECKED_WHEN.get(L["id"], "2026年11月")}）。</p>')
         dnote = ('<p class="small">※ ディーゼル車は、このサイトをチェックしている整備士の専門外です。'
                  'とくに参考程度にして、取扱説明書を優先してください。</p>') if diesel else ""
         relcolors = ("red", "yellow") if L.get("color_label") else (L["color"],)
@@ -1074,7 +1078,7 @@ def build_keikoku_pages():
     <span class="dot" aria-hidden="true"></span>
     <h1>{e(L['name'])}が点いたら</h1>
     <span class="badge b-{L['level']}">{lv}</span>
-  </div>
+  </div>{checked}
   <p class="look">見た目：{e(L['look'])}（色：{L.get('color_label') or COLOR[L['color']]}）</p>
   <p class="meaning">{e(L['meaning'])}</p>
   <h2>どうすればいい？</h2>
