@@ -1164,6 +1164,7 @@ def build_koukan_pages():
         lights = [L for L in LIGHTS if it["id"] in KEIKOKU_KOUKAN.get(L["id"], [])]
         lights = "".join(f'<li><a href="../../keikoku/{L["id"]}/"><span class="dot dot-{L["color"]}"></span>{e(L["name"])}が点いたら</a></li>' for L in lights)
         rel += f'<h2>関係する警告灯</h2><ul class="rel">{lights}</ul>' if lights else ""
+        # 12/19 見出しの下に「チェック済み」（警告灯と同じ）。11/13 のチェックのあと中身が変わったのはタイヤのスタッドレス（11/21 チェック）とオイルの案内の一文（ツールへ）だけ
         has_ad = it["id"] == "tire"
         sheet = SHEET_BOX if it["id"] in SHEET_IDS else ""
         pr = '<p class="pr">このページには広告が含まれています（ページ下の「広告」の枠）</p>' if has_ad else ""
@@ -1173,6 +1174,7 @@ def build_koukan_pages():
 {pr}
 <article class="part">
   <div class="light-head"><h1>{e(it['name'])}の交換時期</h1><span class="badge b-info">{CATS[it['cat']]}</span></div>
+  <p class="checked"><span>✔</span> この項目の交換の目安（3段階）・整備士の本音・一般的な目安は、一級自動車整備士・自動車検査員の資格をもつ現役の整備士がチェックしています（2026年11月）。</p>
   {alias}
   <p class="honne"><span>整備士の本音</span>{e(it['honne'])}</p>
   <h2>交換の目安（整備士の基準）</h2>
