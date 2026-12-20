@@ -58,6 +58,7 @@ ITEMS = [
   <p>積雪・凍結した道路では、冬用タイヤやチェーンなどのすべり止めが都道府県の規則で決められています（沖縄県を除く。普通車の反則金は6,000円。JATMA）。自分で見て迷ったら、タイヤ販売店やガソリンスタンド、整備工場で見てもらうのが確実です。</p>
   <p class="small">付ける前に見る3つは、小太郎の note<a href="https://note.com/ai_kotaro/n/n63462b10e249?magazine_key=m979f0ce1b959" rel="noopener">「スタッドレスに替える前に、自分で見ておく3つのこと」</a>にもまとめています。</p>
   <p class="small">冬に空気圧が下がる理由と測り方は、小太郎の note<a href="https://note.com/ai_kotaro/n/nae4c96fba6aa?magazine_key=m979f0ce1b959" rel="noopener">「冬の朝、タイヤの空気圧の警告灯が点いたら？」</a>にまとめています。</p>
+  <p class="small">同じサイズのタイヤでも車によって指定空気圧が違う理由と、ドアの内側の数字を基準にする訳は、小太郎の note<a href="https://note.com/ai_kotaro/n/n09b87ebb5648?magazine_key=m979f0ce1b959" rel="noopener">「同じサイズの軽でも、タイヤの指定空気圧が違うのはなぜ？」</a>に書きました。</p>
   <p class="small">出典：<a href="https://www.jatma.or.jp/tyre_user/winterroaddrivingandtyres.html" rel="noopener">JATMA 冬道走行とタイヤ</a>／<a href="https://www.jatma.or.jp/tyre_user/winter_tires.html" rel="noopener">JATMA 冬用タイヤの必要性</a>／<a href="https://www.jatma.or.jp/tyre_user/ridingsafely.html" rel="noopener">JATMA 安全に乗るために</a>／<a href="https://www.jatma.or.jp/tyre_user/tyrepressure.html" rel="noopener">JATMA タイヤの空気圧</a></p>""",
     ),
     dict(
