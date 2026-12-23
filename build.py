@@ -1325,6 +1325,7 @@ def build_shien():
 
 # ---------------- このサイトについて ----------------
 # ---------------- 燃費記録ツール（PWA。データは端末の中だけ） ----------------
+NENPI_OCR_URL = ""  # メーター読み取りの Worker の住所（worker/nenpi-ocr.js を公開したら入れる。空ならボタンを出さない）
 NENPI_SHEET_READY = False  # メンテ記録シート v1.1（給油シート付き）をBOOTHに上げたら True に
 
 
@@ -1372,7 +1373,7 @@ self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||
   <p class="small">満タンにしてトリップメーターを0にし、次に満タンにしたときの「トリップの距離」と「入った量」を入れると、その間の燃費になります（満タン法）。</p>
 </section>
 
-<section id="app">
+<section id="app" data-ocr="__OCRURL__">
   <h2>給油の記録</h2>
   <p id="warn" class="st st-late" hidden>このブラウザでは記録を保存できません（プライベートモードなど）。ふつうのモードで開いてください。</p>
   <div class="carbar">
@@ -1386,9 +1387,9 @@ self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||
   </div>
   <form id="f" class="tool">
     <div class="carbar">
-      <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
+__ODOBTN__      <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
     </div>
-    <p class="small" style="margin:-4px 0 0">レシートの写真から給油量・金額・単価・日付を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
+    <p class="small" style="margin:-4px 0 0">__OCRTXT__<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
     <p id="ocrmsg" class="st" role="status" hidden></p>
     <div class="row">
       <label>給油した日<input id="fd" type="date" required></label>
@@ -1468,7 +1469,13 @@ self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||
 </section>
 __SHEET__
 """
-    body = body.replace("__SHEET__", sheet)
+    body = body.replace("__SHEET__", sheet).replace("__OCRURL__", NENPI_OCR_URL)
+    if NENPI_OCR_URL:
+        body = body.replace("__ODOBTN__", '      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>\n')
+        body = body.replace("__OCRTXT__", "メーターの写真からは走行距離を、レシートの写真からは給油量・金額・単価・日付を読み取って、下の欄に入れます。メーターの写真は、読み取りのためにCloudflareのAIに送ります（このサイトでは保存しません）。レシートの読み取りはこのスマホの中で行い、写真は送りません。")
+    else:
+        body = body.replace("__ODOBTN__", "")
+        body = body.replace("__OCRTXT__", "レシートの写真から給油量・金額・単価・日付を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。")
     text = page("燃費記録ツール（満タン法）", "給油のたびに走行距離と給油量を入れるだけで、燃費（km/L）・平均燃費・月ごとのガソリン代を自動計算。登録不要・無料。スマホのホーム画面に追加してアプリのように使えます。データは端末の中だけに保存、CSVで書き出しも。", body,
                 check_txt="このページ（燃費の計算ツール）は、整備士のチェックをまだ受けていません",
                 crumbs=[("燃費記録ツール", "nenpi/")])

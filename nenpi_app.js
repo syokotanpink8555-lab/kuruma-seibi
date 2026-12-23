@@ -211,7 +211,23 @@
         om.className='st st-'+(warn?'soon':'ok');om.innerHTML='読み取りました：'+got.join('・')+'。<b>レシートと合っているか確かめてから</b>「記録する」を押してください。'+warn});
     }).catch(function(){om.className='st st-soon';om.innerHTML='読み取りの部品を読み込めませんでした。ネットにつながっているか確かめてください。手で入れることもできます。'})
     .then(function(){busy=false})}
-  if($('ocrodo'))$('ocrodo').addEventListener('change',function(){ocr('odo',this.files[0]);this.value=''});
+  // メーターは AI（Cloudflare Workers AI）で読む。写真は長い辺1024pxのJPEGにして送る（640pxだと読み間違いが出た）
+  function jpeg1024(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);
+    img.onload=function(){var k=Math.min(1,1024/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/jpeg',0.85)};
+    img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+  function odoAI(file){var url=app.dataset.ocr,om=$('ocrmsg');if(busy||!file||!url)return;busy=true;
+    om.className='st st-ok';om.hidden=false;om.innerHTML='メーターの写真を読み取っています…（数秒かかります）';
+    jpeg1024(file).then(function(b){return fetch(url,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b})})
+    .then(function(r){return r.json().then(function(j){return{st:r.status,j:j}})})
+    .then(function(x){var v=x.j&&x.j.odo,c=car(),prev=0;c.recs.forEach(function(r){if(r.odo>prev)prev=r.odo});
+      if(x.st===503){om.className='st st-soon';om.innerHTML='きょうの読み取りの回数がいっぱいになりました（無料の範囲で動かしているため）。手で入れてください。明日また使えます。';return}
+      if(x.st!==200||v==null){om.className='st st-soon';om.innerHTML='メーターの数字を読み取れませんでした。手で入れてください。<br><span class="small">総走行距離（ODO）の数字がはっきり写るように、反射が入らない角度で撮ると読みやすくなります。</span>';return}
+      mark('fo',v);var w=prev&&(v<prev||v>prev+5000)?'<br>前の記録（'+c0(prev)+' km）から見ると、ありえない数字かもしれません。':'';
+      om.className='st st-'+(w?'soon':'ok');om.innerHTML='走行距離を <b>'+c0(v)+' km</b> と読み取りました。<b>メーターと合っているか確かめてから</b>「記録する」を押してください。'+w})
+    .catch(function(){om.className='st st-soon';om.innerHTML='読み取りに失敗しました。ネットにつながっているか確かめてください。手で入れることもできます。'})
+    .then(function(){busy=false})}
+  if($('ocrodo'))$('ocrodo').addEventListener('change',function(){odoAI(this.files[0]);this.value=''});
   $('ocrrec').addEventListener('change',function(){ocr('rec',this.files[0]);this.value=''});
 
   render();
