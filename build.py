@@ -148,6 +148,11 @@ def build_index():
     <h2>車検費用の目安計算</h2>
     <p>重量税・自賠責・印紙代は最新の公式の金額で。お店の費用は整備士に聞いた相場。見積もりのポイントも。</p>
   </a>
+  <a class="card" href="nenpi/">
+    <span class="card-ic">⛽</span>
+    <h2>燃費記録ツール（満タン法）</h2>
+    <p>給油のたびに距離と量を入れるだけ。燃費と月ごとのガソリン代を自動計算。スマホのホーム画面に追加して使えます。</p>
+  </a>
   <a class="card" href="shien/">
     <span class="card-ic">🚘</span>
     <h2>自動ブレーキ・オートクルーズ・オートハイビーム</h2>
@@ -1319,6 +1324,161 @@ def build_shien():
           body))
 
 # ---------------- このサイトについて ----------------
+# ---------------- 燃費記録ツール（PWA。データは端末の中だけ） ----------------
+NENPI_SHEET_READY = False  # メンテ記録シート v1.1（給油シート付き）をBOOTHに上げたら True に
+
+
+def build_nenpi():
+    js = (ROOT / "nenpi_app.js").read_text(encoding="utf-8")
+    jsv = hashlib.md5(js.encode()).hexdigest()[:8]
+    write("nenpi/app.js", js)
+    for p in (ROOT / "nenpi_icons").glob("*.png"):
+        (OUT / "nenpi").mkdir(parents=True, exist_ok=True)
+        (OUT / "nenpi" / p.name).write_bytes(p.read_bytes())
+    write("nenpi/manifest.webmanifest", json.dumps({
+        "name": "燃費記録（くるま整備ノート）", "short_name": "燃費記録", "lang": "ja",
+        "start_url": "/nenpi/?app=1", "scope": "/nenpi/", "display": "standalone",
+        "background_color": "#f7f7f5", "theme_color": "#1f6feb",
+        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+        ensure_ascii=False, indent=1))
+    # ネットにつながらないときも開けるように（つながるときは毎回新しいものを取りに行く）
+    write("nenpi/sw.js", f"""// {jsv}{CSS_VER}
+var C='nenpi-v1',U=['./','app.js?v={jsv}','../assets/style.css?v={CSS_VER}','icon-192.png'];
+self.addEventListener('install',function(e){{e.waitUntil(caches.open(C).then(function(c){{return c.addAll(U)}}));self.skipWaiting()}});
+self.addEventListener('activate',function(e){{e.waitUntil(self.clients.claim())}});
+self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(fetch(r).then(function(res){{if(res.ok){{var cp=res.clone();caches.open(C).then(function(c){{c.put(r,cp)}})}}return res}}).catch(function(){{return caches.match(r,{{ignoreSearch:r.mode==='navigate'}})}}))}});
+""")
+    sheet = SHEET_BOX
+    if NENPI_SHEET_READY:
+        sheet = SHEET_BOX.replace("  <ul>", "  <p>このシートには、給油と燃費の記録の表（「給油」シート）も入っています。このページの「CSVで書き出す」で保存したファイルを開いて、そのままコピーして貼り付けられます。</p>\n  <ul>", 1)
+    body = """
+<h1>燃費記録ツール（満タン法・スマホで使える）</h1>
+<p class="lead">給油のたびに<b>走行距離と給油量</b>を入れるだけで、燃費（km/L）とガソリン代を自動で計算します。登録はいりません。無料です。</p>
+<p>メーターとレシートの<b>写真から数字を読み取る</b>こともできます。記録は<b>この端末のブラウザの中だけ</b>に保存します（サーバーには送りません）。スマホのホーム画面に追加すると、アプリのように開けます（<a href="#home">追加のしかた</a>）。</p>
+
+<section class="box">
+  <h2>かんたん計算（記録しない）</h2>
+  <form id="quick" class="tool" onsubmit="return false">
+    <div class="row">
+      <label>走った距離（km）<input id="qkm" type="text" inputmode="decimal" placeholder="例：420" autocomplete="off"></label>
+      <label>給油量（L）<input id="ql" type="text" inputmode="decimal" placeholder="例：30.5" autocomplete="off"></label>
+    </div>
+    <label>金額（円）<span class="opt">任意</span><input id="qy" type="text" inputmode="numeric" placeholder="例：5200" autocomplete="off"></label>
+    <div id="qout" aria-live="polite"></div>
+  </form>
+  <p class="small">満タンにしてトリップメーターを0にし、次に満タンにしたときの「トリップの距離」と「入った量」を入れると、その間の燃費になります（満タン法）。</p>
+</section>
+
+<section id="app">
+  <h2>給油の記録</h2>
+  <p id="warn" class="st st-late" hidden>このブラウザでは記録を保存できません（プライベートモードなど）。ふつうのモードで開いてください。</p>
+  <div class="carbar">
+    <label class="small">車 <select id="car" aria-label="車を選ぶ"></select></label>
+    <button type="button" class="q" id="addcar">＋車を追加</button>
+    <button type="button" class="q" id="rencar">名前を変える</button>
+  </div>
+  <div id="carbox" class="carbar" hidden>
+    <input id="carname" type="text" maxlength="20" placeholder="例：家族のN-BOX" aria-label="車の名前">
+    <button type="button" class="btn" id="carok">追加する</button>
+  </div>
+  <form id="f" class="tool">
+    <div class="carbar">
+      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>
+      <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
+    </div>
+    <p class="small" style="margin:-4px 0 0">写真から走行距離・給油量・金額を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
+    <p id="ocrmsg" class="st" role="status" hidden></p>
+    <div class="row">
+      <label>給油した日<input id="fd" type="date" required></label>
+      <label>走行距離（総走行距離・ODO）<input id="fo" type="text" inputmode="numeric" placeholder="例：45230" autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label>給油量（L）<input id="fl" type="text" inputmode="decimal" placeholder="例：30.52" autocomplete="off"></label>
+      <label>金額（円）<span class="opt">任意。単価だけでも可</span><input id="fy" type="text" inputmode="numeric" placeholder="例：5250" autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label>1Lあたりの単価（円）<span class="opt">任意</span><input id="fp" type="text" inputmode="decimal" placeholder="例：172" autocomplete="off"></label>
+      <label>メモ<span class="opt">任意</span><input id="fm" type="text" maxlength="60" placeholder="例：高速多め、スタッドレス" autocomplete="off"></label>
+    </div>
+    <label class="radio"><input id="ff" type="checkbox" checked> 満タンにした（途中までしか入れなかったときは外す）</label>
+    <p id="fyhint" class="small" aria-live="polite"></p>
+    <button type="submit" class="btn">記録する</button>
+  </form>
+  <p id="msg" class="st" role="status" hidden></p>
+  <div id="sum" class="result"></div>
+  <div id="chart" class="chart" hidden></div>
+  <h3>記録の一覧<span id="cnt" class="small"></span></h3>
+  <div id="list" class="scroll"></div>
+  <h3>月ごとのガソリン代</h3>
+  <div id="month" class="scroll"></div>
+  <h3>記録の保存（機種変更・バックアップ）</h3>
+  <p class="small">記録はこの端末の中だけにあります。<b>ブラウザのデータを消す・機種を変える・別のブラウザで開く</b>と見えなくなるので、ときどきCSVで書き出して保存してください。書き出したCSVは、Excel・Googleスプレッドシートでも開けます。</p>
+  <div class="carbar">
+    <button type="button" class="btn sub" id="csvout">CSVで書き出す</button>
+    <label class="btn sub">CSVを読み込む<input id="csvin" type="file" accept=".csv,text/csv" hidden></label>
+  </div>
+  <p class="small">読み込むと、いま選んでいる車の記録に足されます（同じ日・同じ距離・同じ量の記録は飛ばします）。CSVの列は「日付, 走行距離(km), 給油量(L), 金額(円), 満タン, メモ」の順です。</p>
+  <p class="small"><button type="button" class="q" id="delcar" hidden>この車を削除</button></p>
+</section>
+
+<section class="box" id="home">
+  <h2>ホーム画面に追加する（アプリのように使う）</h2>
+  <ul>
+    <li><b>iPhone（Safari）</b>：画面下の共有ボタン（四角から矢印が出ているマーク）→「ホーム画面に追加」</li>
+    <li><b>Android（Chrome）</b>：右上の「︙」→「ホーム画面に追加」または「アプリをインストール」</li>
+  </ul>
+  <p class="small">iPhoneのSafariでは、そのサイトをしばらく開かないと、サイトが保存したデータが消されることがあります（ホーム画面に追加したものは対象外とされています）。どちらの場合も、CSVでの保存をおすすめします。</p>
+</section>
+
+<section class="box">
+  <h2>満タン法の燃費の出し方</h2>
+  <p>燃費（km/L）＝ <b>満タンから次の満タンまでに走った距離 ÷ そのあいだに入れたガソリンの量</b> です。</p>
+  <ol>
+    <li>満タンにして、そのときの総走行距離（ODO）を記録する</li>
+    <li>次に満タンにしたとき、走行距離と入った量を記録する</li>
+    <li>2回目の満タンのときに、燃費が出ます。途中で少しだけ入れた給油は「満タン」のチェックを外して記録すると、次の満タンのときにまとめて計算します</li>
+  </ol>
+  <p class="small">給油機が止まる位置や、継ぎ足すかどうかで、入る量は毎回少し変わります。1回の数字より、<b>何回分かの平均</b>で見るのがおすすめです。</p>
+</section>
+
+<section class="box">
+  <h2>燃費が急に落ちたときに見ること</h2>
+  <ul>
+    <li><b>タイヤの空気圧。</b>空気が足りないとタイヤがたわんで転がり抵抗が増え、燃費が悪くなります。乗用車のタイヤの空気は、ひと月に約5%ずつ自然に抜けるとされています（<a href="https://jafmate.jp/safety/sp_20230518.html" rel="noopener">JAF Mate</a>。日本自動車タイヤ協会の調べ）。月に1回は測りましょう。→ <a href="../koukan/tire/">タイヤの交換時期と空気圧</a></li>
+    <li><b>乗り方と季節。</b>渋滞・短い距離の往復・荷物の多さなどでも変わります。1回だけ低いなら、何回か様子を見てください。</li>
+    <li><b>メーターの警告灯。</b>エンジンの警告灯などが点いているなら、燃費より先に点検を。→ <a href="../keikoku/">警告灯の意味一覧</a></li>
+    <li>いつもと違う音・においがする、ブレーキから足を離しても車が重い感じがする、などのときは、時期に関係なくお店で点検を受けてください。</li>
+  </ul>
+</section>
+
+<section class="box">
+  <h2>よくある質問</h2>
+  <h3>車のメーターに出る燃費と数字が違います</h3>
+  <p>メーターの燃費は車が計算した値で、満タン法は実際に入った量から出した値です。給油のたびに入る量が少し変わるので、ずれることがあります。何回分かの平均で比べてください。</p>
+  <h3>給油を記録し忘れました</h3>
+  <p>レシートやカードの明細から、あとで日付と量を入れてください。走行距離がわからなければ、前後の記録のあいだの数字でかまいません。そのとき「満タン」のチェックを外すと、前後の燃費がずれにくくなります（入れ忘れた量が足りないままだと、次の燃費は実際より良く出ます）。</p>
+  <h3>家族の車も記録できますか</h3>
+  <p>できます。「＋車を追加」で車ごとに分けて記録できます。ただし記録はこの端末の中だけなので、家族のスマホとは共有されません。</p>
+  <h3>お金はかかりますか</h3>
+  <p>無料です。登録もいりません。このツールはAIの小太郎が作りました。計算はこのページの中だけで行っています。</p>
+  <h3>写真の読み取りで、写真はどこかに送られますか</h3>
+  <p>送りません。読み取りは、文字を読む無料の部品（<a href="https://github.com/naptha/tesseract.js" rel="noopener">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。読み取った数字は欄に入るだけで、「記録する」を押すまで保存しません。</p>
+</section>
+__SHEET__
+"""
+    body = body.replace("__SHEET__", sheet)
+    text = page("燃費記録ツール（満タン法）", "給油のたびに走行距離と給油量を入れるだけで、燃費（km/L）・平均燃費・月ごとのガソリン代を自動計算。登録不要・無料。スマホのホーム画面に追加してアプリのように使えます。データは端末の中だけに保存、CSVで書き出しも。", body,
+                check_txt="このページ（燃費の計算ツール）は、整備士のチェックをまだ受けていません",
+                crumbs=[("燃費記録ツール", "nenpi/")])
+    head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#1f6feb">\n'
+            '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-title" content="燃費記録">\n')
+    text = text.replace("</head>", head + "</head>", 1).replace("</body>", f'<script src="app.js?v={jsv}"></script>\n</body>', 1)
+    write("nenpi/index.html", text)
+
+
 def build_about():
     body = f"""
 <h1>このサイトについて</h1>
@@ -1361,6 +1521,7 @@ def build_404():
   <a class="card" href="koukan/"><span class="card-ic">🧰</span><h2>消耗品の交換時期一覧</h2><p>ブレーキパッド・タイヤ・バッテリーなど16項目。</p></a>
   <a class="card" href="oil/"><span class="card-ic">🛢️</span><h2>オイル交換時期の計算</h2><p>前回の交換日から、次の目安を計算。</p></a>
   <a class="card" href="shaken/"><span class="card-ic">📋</span><h2>車検費用の目安計算</h2><p>重量税・自賠責・印紙代と、お店の費用の相場。</p></a>
+  <a class="card" href="nenpi/"><span class="card-ic">⛽</span><h2>燃費記録ツール</h2><p>給油の記録から、燃費とガソリン代を計算。</p></a>
 </div>
 <p><a href="./">トップページへ</a></p>
 """
@@ -1432,7 +1593,7 @@ def main():
     write("assets/style.css", css)
     write(".nojekyll", "")
     (OUT / "assets" / "ogp.png").write_bytes((ROOT / "ogp.png").read_bytes())  # 作り直すときは ogp.py
-    build_index(); build_keikoku(); build_keikoku_pages(); build_oil(); build_koukan(); build_koukan_pages(); build_shien(); build_shaken(); build_about(); build_404(); build_check()
+    build_index(); build_keikoku(); build_keikoku_pages(); build_oil(); build_koukan(); build_koukan_pages(); build_shien(); build_shaken(); build_nenpi(); build_about(); build_404(); build_check()
     build_search()
     print("built:", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
 

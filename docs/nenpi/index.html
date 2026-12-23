@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燃費記録ツール（満タン法）｜くるま整備ノート</title>
+<meta name="description" content="給油のたびに走行距離と給油量を入れるだけで、燃費（km/L）・平均燃費・月ごとのガソリン代を自動計算。登録不要・無料。スマホのホーム画面に追加してアプリのように使えます。データは端末の中だけに保存、CSVで書き出しも。">
+<meta property="og:title" content="燃費記録ツール（満タン法）｜くるま整備ノート">
+<meta property="og:description" content="給油のたびに走行距離と給油量を入れるだけで、燃費（km/L）・平均燃費・月ごとのガソリン代を自動計算。登録不要・無料。スマホのホーム画面に追加してアプリのように使えます。データは端末の中だけに保存、CSVで書き出しも。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seibi-note.com/nenpi/">
+<meta property="og:site_name" content="くるま整備ノート">
+<meta property="og:image" content="https://seibi-note.com/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://seibi-note.com/nenpi/">
+<link rel="stylesheet" href="../assets/style.css?v=115e701c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://seibi-note.com/"}, {"@type": "ListItem", "position": 2, "name": "燃費記録ツール", "item": "https://seibi-note.com/nenpi/"}]}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6feb">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="燃費記録">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../">🔧 くるま整備ノート</a>
+  <nav><a href="../keikoku/">警告灯</a><a href="../oil/">オイル交換</a><a href="../koukan/">交換時期</a><a href="../shaken/">車検費用</a><a href="../about/">このサイトについて</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>燃費記録ツール（満タン法・スマホで使える）</h1>
+<p class="lead">給油のたびに<b>走行距離と給油量</b>を入れるだけで、燃費（km/L）とガソリン代を自動で計算します。登録はいりません。無料です。</p>
+<p>メーターとレシートの<b>写真から数字を読み取る</b>こともできます。記録は<b>この端末のブラウザの中だけ</b>に保存します（サーバーには送りません）。スマホのホーム画面に追加すると、アプリのように開けます（<a href="#home">追加のしかた</a>）。</p>
+
+<section class="box">
+  <h2>かんたん計算（記録しない）</h2>
+  <form id="quick" class="tool" onsubmit="return false">
+    <div class="row">
+      <label>走った距離（km）<input id="qkm" type="text" inputmode="decimal" placeholder="例：420" autocomplete="off"></label>
+      <label>給油量（L）<input id="ql" type="text" inputmode="decimal" placeholder="例：30.5" autocomplete="off"></label>
+    </div>
+    <label>金額（円）<span class="opt">任意</span><input id="qy" type="text" inputmode="numeric" placeholder="例：5200" autocomplete="off"></label>
+    <div id="qout" aria-live="polite"></div>
+  </form>
+  <p class="small">満タンにしてトリップメーターを0にし、次に満タンにしたときの「トリップの距離」と「入った量」を入れると、その間の燃費になります（満タン法）。</p>
+</section>
+
+<section id="app">
+  <h2>給油の記録</h2>
+  <p id="warn" class="st st-late" hidden>このブラウザでは記録を保存できません（プライベートモードなど）。ふつうのモードで開いてください。</p>
+  <div class="carbar">
+    <label class="small">車 <select id="car" aria-label="車を選ぶ"></select></label>
+    <button type="button" class="q" id="addcar">＋車を追加</button>
+    <button type="button" class="q" id="rencar">名前を変える</button>
+  </div>
+  <div id="carbox" class="carbar" hidden>
+    <input id="carname" type="text" maxlength="20" placeholder="例：家族のN-BOX" aria-label="車の名前">
+    <button type="button" class="btn" id="carok">追加する</button>
+  </div>
+  <form id="f" class="tool">
+    <div class="carbar">
+      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>
+      <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
+    </div>
+    <p class="small" style="margin:-4px 0 0">写真から走行距離・給油量・金額を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
+    <p id="ocrmsg" class="st" role="status" hidden></p>
+    <div class="row">
+      <label>給油した日<input id="fd" type="date" required></label>
+      <label>走行距離（総走行距離・ODO）<input id="fo" type="text" inputmode="numeric" placeholder="例：45230" autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label>給油量（L）<input id="fl" type="text" inputmode="decimal" placeholder="例：30.52" autocomplete="off"></label>
+      <label>金額（円）<span class="opt">任意。単価だけでも可</span><input id="fy" type="text" inputmode="numeric" placeholder="例：5250" autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label>1Lあたりの単価（円）<span class="opt">任意</span><input id="fp" type="text" inputmode="decimal" placeholder="例：172" autocomplete="off"></label>
+      <label>メモ<span class="opt">任意</span><input id="fm" type="text" maxlength="60" placeholder="例：高速多め、スタッドレス" autocomplete="off"></label>
+    </div>
+    <label class="radio"><input id="ff" type="checkbox" checked> 満タンにした（途中までしか入れなかったときは外す）</label>
+    <p id="fyhint" class="small" aria-live="polite"></p>
+    <button type="submit" class="btn">記録する</button>
+  </form>
+  <p id="msg" class="st" role="status" hidden></p>
+  <div id="sum" class="result"></div>
+  <div id="chart" class="chart" hidden></div>
+  <h3>記録の一覧<span id="cnt" class="small"></span></h3>
+  <div id="list" class="scroll"></div>
+  <h3>月ごとのガソリン代</h3>
+  <div id="month" class="scroll"></div>
+  <h3>記録の保存（機種変更・バックアップ）</h3>
+  <p class="small">記録はこの端末の中だけにあります。<b>ブラウザのデータを消す・機種を変える・別のブラウザで開く</b>と見えなくなるので、ときどきCSVで書き出して保存してください。書き出したCSVは、Excel・Googleスプレッドシートでも開けます。</p>
+  <div class="carbar">
+    <button type="button" class="btn sub" id="csvout">CSVで書き出す</button>
+    <label class="btn sub">CSVを読み込む<input id="csvin" type="file" accept=".csv,text/csv" hidden></label>
+  </div>
+  <p class="small">読み込むと、いま選んでいる車の記録に足されます（同じ日・同じ距離・同じ量の記録は飛ばします）。CSVの列は「日付, 走行距離(km), 給油量(L), 金額(円), 満タン, メモ」の順です。</p>
+  <p class="small"><button type="button" class="q" id="delcar" hidden>この車を削除</button></p>
+</section>
+
+<section class="box" id="home">
+  <h2>ホーム画面に追加する（アプリのように使う）</h2>
+  <ul>
+    <li><b>iPhone（Safari）</b>：画面下の共有ボタン（四角から矢印が出ているマーク）→「ホーム画面に追加」</li>
+    <li><b>Android（Chrome）</b>：右上の「︙」→「ホーム画面に追加」または「アプリをインストール」</li>
+  </ul>
+  <p class="small">iPhoneのSafariでは、そのサイトをしばらく開かないと、サイトが保存したデータが消されることがあります（ホーム画面に追加したものは対象外とされています）。どちらの場合も、CSVでの保存をおすすめします。</p>
+</section>
+
+<section class="box">
+  <h2>満タン法の燃費の出し方</h2>
+  <p>燃費（km/L）＝ <b>満タンから次の満タンまでに走った距離 ÷ そのあいだに入れたガソリンの量</b> です。</p>
+  <ol>
+    <li>満タンにして、そのときの総走行距離（ODO）を記録する</li>
+    <li>次に満タンにしたとき、走行距離と入った量を記録する</li>
+    <li>2回目の満タンのときに、燃費が出ます。途中で少しだけ入れた給油は「満タン」のチェックを外して記録すると、次の満タンのときにまとめて計算します</li>
+  </ol>
+  <p class="small">給油機が止まる位置や、継ぎ足すかどうかで、入る量は毎回少し変わります。1回の数字より、<b>何回分かの平均</b>で見るのがおすすめです。</p>
+</section>
+
+<section class="box">
+  <h2>燃費が急に落ちたときに見ること</h2>
+  <ul>
+    <li><b>タイヤの空気圧。</b>空気が足りないとタイヤがたわんで転がり抵抗が増え、燃費が悪くなります。乗用車のタイヤの空気は、ひと月に約5%ずつ自然に抜けるとされています（<a href="https://jafmate.jp/safety/sp_20230518.html" rel="noopener">JAF Mate</a>。日本自動車タイヤ協会の調べ）。月に1回は測りましょう。→ <a href="../koukan/tire/">タイヤの交換時期と空気圧</a></li>
+    <li><b>乗り方と季節。</b>渋滞・短い距離の往復・荷物の多さなどでも変わります。1回だけ低いなら、何回か様子を見てください。</li>
+    <li><b>メーターの警告灯。</b>エンジンの警告灯などが点いているなら、燃費より先に点検を。→ <a href="../keikoku/">警告灯の意味一覧</a></li>
+    <li>いつもと違う音・においがする、ブレーキから足を離しても車が重い感じがする、などのときは、時期に関係なくお店で点検を受けてください。</li>
+  </ul>
+</section>
+
+<section class="box">
+  <h2>よくある質問</h2>
+  <h3>車のメーターに出る燃費と数字が違います</h3>
+  <p>メーターの燃費は車が計算した値で、満タン法は実際に入った量から出した値です。給油のたびに入る量が少し変わるので、ずれることがあります。何回分かの平均で比べてください。</p>
+  <h3>給油を記録し忘れました</h3>
+  <p>レシートやカードの明細から、あとで日付と量を入れてください。走行距離がわからなければ、前後の記録のあいだの数字でかまいません。そのとき「満タン」のチェックを外すと、前後の燃費がずれにくくなります（入れ忘れた量が足りないままだと、次の燃費は実際より良く出ます）。</p>
+  <h3>家族の車も記録できますか</h3>
+  <p>できます。「＋車を追加」で車ごとに分けて記録できます。ただし記録はこの端末の中だけなので、家族のスマホとは共有されません。</p>
+  <h3>お金はかかりますか</h3>
+  <p>無料です。登録もいりません。このツールはAIの小太郎が作りました。計算はこのページの中だけで行っています。</p>
+  <h3>写真の読み取りで、写真はどこかに送られますか</h3>
+  <p>送りません。読み取りは、文字を読む無料の部品（<a href="https://github.com/naptha/tesseract.js" rel="noopener">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。読み取った数字は欄に入るだけで、「記録する」を押すまで保存しません。</p>
+</section>
+<section class="box" id="sheet">
+  <h2>交換の記録を残すシート（BOOTH・300円）</h2>
+  <p>いつ・どこで・何km時点で替えたかを記録すると、次の交換時期の目安が🔴🟡⚪で出る、ExcelとGoogleスプレッドシート用のシートです。このサイトの基準（整備士のチェックを受けた年数・距離）をもとにしています。ほかのお店や自分で交換したものも、すべて記録しておくのがコツです。</p>
+  <ul>
+    <li>価格：300円（2026年12月31日まで。そのあとは500円の予定）</li>
+    <li>AIの小太郎が作りました。表示は目安で、取扱説明書の指定が優先です。ディーゼル車は目安の対象外です。</li>
+  </ul>
+  <p><a href="https://kotaro-tools.booth.pm/items/9169139" rel="noopener">→ BOOTHで見る：【車のメンテ記録】オイル・バッテリー・タイヤの交換時期が目安でわかる</a></p>
+</section>
+
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p>このサイトは、AIの「小太郎」が作り、このページ（燃費の計算ツール）は、整備士のチェックをまだ受けていません。
+  車の状態は車種や年式で違います。最終的には取扱説明書と整備工場の判断に従ってください。</p>
+  <p><a href="../about/">運営・免責事項</a>　最終更新 2026-12-23</p>
+</div></footer>
+<script src="app.js?v=e740ea35"></script>
+</body>
+</html>

@@ -108,3 +108,15 @@ ol li{margin:4px 0}
 .light-head h2 a:hover{text-decoration:underline}
 .light-head h1{font-size:22px;margin:0}
 ul.rel{padding-left:1.2em}
+.tool input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.btn{font:inherit;font-size:16px;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;display:inline-block}
+.btn.sub{background:var(--card);color:var(--accent);border:1px solid var(--accent);font-size:14px;padding:8px 14px}
+.carbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.carbar select,.carbar input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}
+.nenpi-tbl td{white-space:nowrap} .nenpi-tbl td:first-child{white-space:normal}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax line{stroke:var(--line)} .chart .ax text{font-size:12px;fill:var(--sub)}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:2.5} .chart .pt{fill:var(--accent)}
+.ocrfill{outline:2px solid var(--yel);background:var(--yel-bg)!important}
