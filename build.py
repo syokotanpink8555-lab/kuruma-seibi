@@ -1357,7 +1357,7 @@ self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||
     body = """
 <h1>燃費記録ツール（満タン法・スマホで使える）</h1>
 <p class="lead">給油のたびに<b>走行距離と給油量</b>を入れるだけで、燃費（km/L）とガソリン代を自動で計算します。登録はいりません。無料です。</p>
-<p>メーターとレシートの<b>写真から数字を読み取る</b>こともできます。記録は<b>この端末のブラウザの中だけ</b>に保存します（サーバーには送りません）。スマホのホーム画面に追加すると、アプリのように開けます（<a href="#home">追加のしかた</a>）。</p>
+<p>レシートの<b>写真から数字を読み取る</b>こともできます（メーターの写真からの読み取りは準備中です）。記録は<b>この端末のブラウザの中だけ</b>に保存します（サーバーには送りません）。スマホのホーム画面に追加すると、アプリのように開けます（<a href="#home">追加のしかた</a>）。</p>
 
 <section class="box">
   <h2>かんたん計算（記録しない）</h2>
@@ -1386,10 +1386,9 @@ self.addEventListener('fetch',function(e){{var r=e.request;if(r.method!=='GET'||
   </div>
   <form id="f" class="tool">
     <div class="carbar">
-      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>
       <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
     </div>
-    <p class="small" style="margin:-4px 0 0">写真から走行距離・給油量・金額を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
+    <p class="small" style="margin:-4px 0 0">レシートの写真から給油量・金額・単価・日付を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
     <p id="ocrmsg" class="st" role="status" hidden></p>
     <div class="row">
       <label>給油した日<input id="fd" type="date" required></label>

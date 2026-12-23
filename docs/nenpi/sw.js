@@ -1,5 +1,5 @@
-// e740ea35115e701c
-var C='nenpi-v1',U=['./','app.js?v=e740ea35','../assets/style.css?v=115e701c','icon-192.png'];
+// 7b3fcfdb115e701c
+var C='nenpi-v1',U=['./','app.js?v=7b3fcfdb','../assets/style.css?v=115e701c','icon-192.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(U)}));self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

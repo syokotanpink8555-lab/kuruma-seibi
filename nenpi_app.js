@@ -211,7 +211,7 @@
         om.className='st st-'+(warn?'soon':'ok');om.innerHTML='読み取りました：'+got.join('・')+'。<b>レシートと合っているか確かめてから</b>「記録する」を押してください。'+warn});
     }).catch(function(){om.className='st st-soon';om.innerHTML='読み取りの部品を読み込めませんでした。ネットにつながっているか確かめてください。手で入れることもできます。'})
     .then(function(){busy=false})}
-  $('ocrodo').addEventListener('change',function(){ocr('odo',this.files[0]);this.value=''});
+  if($('ocrodo'))$('ocrodo').addEventListener('change',function(){ocr('odo',this.files[0]);this.value=''});
   $('ocrrec').addEventListener('change',function(){ocr('rec',this.files[0]);this.value=''});
 
   render();
