@@ -44,7 +44,7 @@
   <p class="small">満タンにしてトリップメーターを0にし、次に満タンにしたときの「トリップの距離」と「入った量」を入れると、その間の燃費になります（満タン法）。</p>
 </section>
 
-<section id="app" data-ocr="">
+<section id="app" data-ocr="https://ocr.seibi-note.com/">
   <h2>給油の記録</h2>
   <p id="warn" class="st st-late" hidden>このブラウザでは記録を保存できません（プライベートモードなど）。ふつうのモードで開いてください。</p>
   <div class="carbar">
@@ -58,9 +58,10 @@
   </div>
   <form id="f" class="tool">
     <div class="carbar">
+      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>
       <label class="btn sub">🧾 レシートの写真から<input id="ocrrec" type="file" accept="image/*" hidden></label>
     </div>
-    <p class="small" style="margin:-4px 0 0">レシートの写真から給油量・金額・単価・日付を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
+    <p class="small" style="margin:-4px 0 0">メーターの写真からは走行距離を、レシートの写真からは給油量・金額・単価・日付を読み取って、下の欄に入れます。メーターの写真は、読み取りのためにCloudflareのAIに送ります（このサイトでは保存しません）。レシートの読み取りはこのスマホの中で行い、写真は送りません。<b>読み間違えることがある</b>ので、記録する前に数字を確かめてください。</p>
     <p id="ocrmsg" class="st" role="status" hidden></p>
     <div class="row">
       <label>給油した日<input id="fd" type="date" required></label>

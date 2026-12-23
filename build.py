@@ -1325,7 +1325,7 @@ def build_shien():
 
 # ---------------- このサイトについて ----------------
 # ---------------- 燃費記録ツール（PWA。データは端末の中だけ） ----------------
-NENPI_OCR_URL = ""  # メーター読み取りの Worker の住所（worker/nenpi-ocr.js を公開したら入れる。空ならボタンを出さない）
+NENPI_OCR_URL = "https://ocr.seibi-note.com/"  # メーター読み取りの Worker の住所（worker/nenpi-ocr.js を公開したら入れる。空ならボタンを出さない）
 NENPI_SHEET_READY = False  # メンテ記録シート v1.1（給油シート付き）をBOOTHに上げたら True に
 
 
