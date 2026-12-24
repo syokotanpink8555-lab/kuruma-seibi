@@ -1465,16 +1465,18 @@ __ODOBTN__      <label class="btn sub">🧾 レシートの写真から<input id
   <h3>お金はかかりますか</h3>
   <p>無料です。登録もいりません。このツールはAIの小太郎が作りました。計算はこのページの中だけで行っています。</p>
   <h3>写真の読み取りで、写真はどこかに送られますか</h3>
-  <p>送りません。読み取りは、文字を読む無料の部品（<a href="https://github.com/naptha/tesseract.js" rel="noopener">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。読み取った数字は欄に入るだけで、「記録する」を押すまで保存しません。</p>
+  <p>__OCRFAQ__読み取った数字は欄に入るだけで、「記録する」を押すまで保存しません。</p>
 </section>
 __SHEET__
 """
     body = body.replace("__SHEET__", sheet).replace("__OCRURL__", NENPI_OCR_URL)
     if NENPI_OCR_URL:
         body = body.replace("__ODOBTN__", '      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>\n')
+        body = body.replace("__OCRFAQ__", "メーターの写真だけは、走行距離を読み取るために、CloudflareのAI（Workers AI）に送ります。このサイトでは写真を保存しません。レシートの写真は送りません。レシートの読み取りは、文字を読む無料の部品（<a href=\"https://github.com/naptha/tesseract.js\" rel=\"noopener\">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。")
         body = body.replace("__OCRTXT__", "メーターの写真からは走行距離を、レシートの写真からは給油量・金額・単価・日付を読み取って、下の欄に入れます。メーターの写真は、読み取りのためにCloudflareのAIに送ります（このサイトでは保存しません）。レシートの読み取りはこのスマホの中で行い、写真は送りません。")
     else:
         body = body.replace("__ODOBTN__", "")
+        body = body.replace("__OCRFAQ__", "送りません。読み取りは、文字を読む無料の部品（<a href=\"https://github.com/naptha/tesseract.js\" rel=\"noopener\">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。")
         body = body.replace("__OCRTXT__", "レシートの写真から給油量・金額・単価・日付を読み取って、下の欄に入れます（読み取りはこのスマホの中で行い、写真はどこにも送りません）。")
     text = page("燃費記録ツール（満タン法）", "給油のたびに走行距離と給油量を入れるだけで、燃費（km/L）・平均燃費・月ごとのガソリン代を自動計算。登録不要・無料。スマホのホーム画面に追加してアプリのように使えます。データは端末の中だけに保存、CSVで書き出しも。", body,
                 check_txt="このページ（燃費の計算ツール）は、整備士のチェックをまだ受けていません",
