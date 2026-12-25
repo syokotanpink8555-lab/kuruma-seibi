@@ -228,7 +228,25 @@
     .catch(function(){om.className='st st-soon';om.innerHTML='読み取りに失敗しました。ネットにつながっているか確かめてください。手で入れることもできます。'})
     .then(function(){busy=false})}
   if($('ocrodo'))$('ocrodo').addEventListener('change',function(){odoAI(this.files[0]);this.value=''});
-  $('ocrrec').addEventListener('change',function(){ocr('rec',this.files[0]);this.value=''});
+  // レシートも AI で読む（12/26 合成4枚で AI は給油量4/4・金額3/4、Tesseract は3/4・2/4）。回数切れ・通信エラーのときは端末の Tesseract に切り替える
+  function recAI(file){var url=app.dataset.ocr,om=$('ocrmsg');if(busy||!file)return;if(!url)return ocr('rec',file);busy=true;
+    om.className='st st-ok';om.hidden=false;om.innerHTML='レシートの写真を読み取っています…（数秒かかります）';
+    jpeg1024(file).then(function(b){return fetch(url+'receipt',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b})})
+    .then(function(r){if(r.status!==200)throw new Error('st'+r.status);return r.json()})
+    .then(function(j){busy=false;var got=[],skip=[],l=j.liters,y=j.yen,p=j.unit,d=j.date;
+      if(!(l>=0.5&&l<=200))l=null;
+      if(y!=null&&!(l&&y>=100&&y<=60000&&y/l>=100&&y/l<=300)){y=null;skip.push('金額')}
+      if(p!=null&&!(p>=100&&p<=300&&(!l||!y||Math.abs(l*p-y)<=y*0.06))){p=null}
+      if(d){var t=new Date(d+'T00:00:00'),now=new Date(),age=(now-t)/864e5;if(!(age>=-1&&age<=60))d=null}
+      if(l!=null){mark('fl',l);got.push('給油量 '+l+' L')}
+      if(y!=null){mark('fy',y);got.push('金額 '+c0(y)+' 円')}
+      if(p!=null){mark('fp',p);got.push('単価 '+p+' 円')}
+      if(d){mark('fd',d);got.push('日付 '+jd(d))}
+      if(!got.length){om.className='st st-soon';om.innerHTML='レシートの数字を読み取れませんでした。手で入れてください。<br><span class="small">レシートを平らにして、明るい場所で、給油量と金額の欄が大きく写るように撮ると読みやすくなります。</span>';return}
+      var note=skip.length?'<br>金額はうまく読み取れなかったので入れていません（オイル交換や洗車が一緒のレシートは、燃料の金額だけを手で入れてください）。':'';
+      om.className='st st-'+(note?'soon':'ok');om.innerHTML='読み取りました：'+got.join('・')+'。<b>レシートと合っているか確かめてから</b>「記録する」を押してください。'+note})
+    .catch(function(){busy=false;ocr('rec',file)})}
+  $('ocrrec').addEventListener('change',function(){recAI(this.files[0]);this.value=''});
 
   render();
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}

@@ -1472,9 +1472,9 @@ __SHEET__
     body = body.replace("__SHEET__", sheet).replace("__OCRURL__", NENPI_OCR_URL)
     if NENPI_OCR_URL:
         body = body.replace("__ODOBTN__", '      <label class="btn sub">📷 メーターの写真から<input id="ocrodo" type="file" accept="image/*" hidden></label>\n')
-        body = body.replace("__INTROOCR__", "メーターとレシートの<b>写真から数字を読み取る</b>こともできます（メーターの写真は読み取りのためにCloudflareのAIに送ります。レシートの写真は送りません）。")
-        body = body.replace("__OCRFAQ__", "メーターの写真だけは、走行距離を読み取るために、CloudflareのAI（Workers AI）に送ります。このサイトでは写真を保存しません。レシートの写真は送りません。レシートの読み取りは、文字を読む無料の部品（<a href=\"https://github.com/naptha/tesseract.js\" rel=\"noopener\">Tesseract.js</a>）をはじめて使うときに読み込み、そのあとはこのスマホの中で行います。")
-        body = body.replace("__OCRTXT__", "メーターの写真からは走行距離を、レシートの写真からは給油量・金額・単価・日付を読み取って、下の欄に入れます。メーターの写真は、読み取りのためにCloudflareのAIに送ります（このサイトでは保存しません）。レシートの読み取りはこのスマホの中で行い、写真は送りません。")
+        body = body.replace("__INTROOCR__", "メーターとレシートの<b>写真から数字を読み取る</b>こともできます（写真は読み取りのためにCloudflareのAIに送ります。このサイトでは保存しません）。")
+        body = body.replace("__OCRFAQ__", "メーターとレシートの写真は、数字を読み取るために、CloudflareのAI（Workers AI）に送ります。このサイトでは写真を保存しません。無料の範囲で動かしているため、その日の読み取りの回数がいっぱいになったときは、レシートだけ、文字を読む無料の部品（<a href=\"https://github.com/naptha/tesseract.js\" rel=\"noopener\">Tesseract.js</a>）を使ってこのスマホの中で読み取ります（このときは写真を送りません）。")
+        body = body.replace("__OCRTXT__", "メーターの写真からは走行距離を、レシートの写真からは給油量・金額・単価・日付を読み取って、下の欄に入れます。写真は、読み取りのためにCloudflareのAIに送ります（このサイトでは保存しません）。読み取った数字は、かならず写真と見比べてから記録してください。")
     else:
         body = body.replace("__ODOBTN__", "")
         body = body.replace("__INTROOCR__", "レシートの<b>写真から数字を読み取る</b>こともできます（メーターの写真からの読み取りは準備中です）。")
