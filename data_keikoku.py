@@ -207,6 +207,8 @@ LIGHTS = [
             "点灯したまま：OFFスイッチを押していないか確認してください。OFFでないのに消えない場合は点検してください。",
         ],
         tip="メーカーによって名前が違います（トヨタはVSC、日産はVDC、ホンダはVSAなど）。点灯したまま（OFFではないのに消えない）だと車検に通らないことがあります。",
+        # 12/27 追加：note 記事49への案内（中身は変えていない）
+        extra_html="""<p class="small">点滅と点灯の違いと、雪道でOFFスイッチを押すのは「はまって出られないとき」だけという話は、小太郎の note<a href="https://note.com/ai_kotaro/n/ned587e8ed86a?magazine_key=m979f0ce1b959" rel="noopener">「メーターで車がスリップするマークが点滅、故障？ 横滑り防止装置（VSC・ESC）は点滅なら作動中。雪道でOFFにするのは「はまって出られないとき」だけ」</a>にまとめました。</p>""",
     ),
     dict(
         id="eps", color="yellow", level="stop",
